@@ -4,11 +4,7 @@ What is done and why is in `NOTES.md`.
 
 ## First
 1. Use it on real projects, and fix what gets in the way.
-2. Install it in one click from Semper: its file there does not have the line of `install.ps1` yet.
-3. An icon and a signature for `nunc.exe`.
-
-## On the day a program is given to others
-- On GitHub: private reports of flaws (`SECURITY.md` leads to them), alerts on the libraries, `docs/social.png` as the picture of the page.
+2. An icon and a signature for `nunc.exe`.
 
 ## Known, not done
 - Interactive programs in a command: they get no keyboard, and end or wait until they are stopped.
