@@ -68,11 +68,11 @@ In the folder of a project:
 nunc
 ```
 
-1. Choose a provider and paste its key: it is tried without any cost. With Ollama running, there is nothing to do.
-2. Choose a model.
+1. Type `/login`, choose a provider and paste its key: it is tried without any cost. With Ollama running, there is nothing to do.
+2. Choose a model. `/model` changes it later.
 3. Say what you want. `/` shows the commands, `@` the files, and `/help` the keys.
 
-For one task, or in a script: `nunc run "fix the test that fails"`. **In Semper**: Settings, Agents, Add, Nunc.
+For one task, or in a script: `nunc run "fix the test that fails"`. **In Semper**: Settings, Agents, **Add an agent**, Nunc.
 
 Everything else is in [the guide](docs/GUIDE.md): the keys and commands, the settings, the permissions, the tools of other programs.
 

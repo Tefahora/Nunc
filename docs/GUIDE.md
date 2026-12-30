@@ -31,7 +31,7 @@
 
 A question that comes while you type takes no key before a short pause. `NO_COLOR=1` takes the colours away.
 
-At the first start, the list of models opens and your choice is kept. After that, what you choose is for the conversation;
+At the first start, `/login` adds a provider. Then the list of models opens and your choice is kept. After that, what you choose is for the conversation;
 `nunc config model PROVIDER/MODEL` changes the one it begins with.
 
 ## Commands

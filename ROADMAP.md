@@ -4,12 +4,11 @@ What is done and why is in `NOTES.md`.
 
 ## First
 1. Use it on real projects, and fix what gets in the way.
-2. Install it in one click from Semper. It needs a place where the program can be downloaded, which a private repository is not.
+2. Install it in one click from Semper: its file there does not have the line of `install.ps1` yet.
 3. An icon and a signature for `nunc.exe`.
 
 ## On the day a program is given to others
 - On GitHub: private reports of flaws (`SECURITY.md` leads to them), alerts on the libraries, `docs/social.png` as the picture of the page.
-- `tests.yml` starts by itself, on `pull_request` and on a push to `main`: it is free for a public repository.
 
 ## Known, not done
 - Interactive programs in a command: they get no keyboard, and end or wait until they are stopped.

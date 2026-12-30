@@ -20,6 +20,7 @@ Decisions and pitfalls are in `NOTES.md`, what is left in `ROADMAP.md`, and what
 Each file of `src` says at its top what it is for. `agent.rs` is the loop, `acp.rs` the protocol, `chat.rs` and `chat/` the terminal, `format/` the four
 languages of the services. `data` holds the copy of models.dev, its corrections, and the first `config.toml`.
 `tests/acp.rs` drives the real program over ACP, `tests/terminal` in a real terminal, both with a false provider. `examples/fake-mcp.rs` serves them.
+`examples/licenses.rs` writes the notices of the libraries for the package.
 
 ## Commands
 
