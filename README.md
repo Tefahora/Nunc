@@ -36,21 +36,29 @@ want, or a model of your own computer, and change it whenever another one is bet
 
 ## Install
 
-There is no installer yet: you build it, with [Git](https://git-scm.com) and [Rust](https://rustup.rs) 1.100 or later with the C++ tools of Visual Studio.
+In a terminal of Windows (PowerShell):
+
+```powershell
+irm https://github.com/Tefahora/Nunc/releases/latest/download/install.ps1 | iex
+```
+
+It puts the program in `.nunc\bin`, in your user folder, and adds that folder to your path: `nunc` then works in every new terminal. The same line
+brings the newest version. [What it does](install.ps1) can be read first. Nunc also needs [Git](https://git-scm.com).
+
+The program is not signed yet: if Windows warns about it, that is why. To remove it, delete `.nunc` (your settings and conversations are there too),
+after `nunc logout`, which forgets your keys.
+
+### From the source
+
+With [Git](https://git-scm.com) and [Rust](https://rustup.rs) 1.100 or later with the C++ tools of Visual Studio:
 
 ```powershell
 git clone https://github.com/Tefahora/Nunc
 cd Nunc
 cargo build --release
-New-Item -ItemType Directory -Force "$HOME\.nunc\bin"
-Copy-Item target\release\nunc.exe "$HOME\.nunc\bin"
 ```
 
-To start it with the word `nunc` alone, add that folder to your path, then open a new terminal:
-
-```powershell
-[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$HOME\.nunc\bin", "User")
-```
+The program is then `target\release\nunc.exe`.
 
 ## Begin
 

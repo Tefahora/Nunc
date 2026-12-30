@@ -28,7 +28,8 @@ languages of the services. `data` holds the copy of models.dev, its corrections,
 - `cargo fmt` and `cargo clippy --all-targets -- -D warnings` before each commit.
 - Before a version: `nunc models --check` tells what changed at models.dev (code 2 if it must be looked at), and
   `nunc models --save data/catalog.json` makes the copy again.
-- To give the program: `cargo run --example licenses` writes `target/LIBRARIES.txt`, the notices of its libraries, that go with it.
+- To give a version: its number in `Cargo.toml`, then a tag such as `v0.1.0`. `release.yml` tries it, builds it and puts it online with `install.ps1`.
+  `gh workflow run release.yml` does the same without putting it online, and `package.ps1` makes the package here, in `target/package`.
 - To try by hand without touching your own settings and keys: `NUNC_HOME`, another folder.
 
 A change that the user sees is also written in `docs/GUIDE.md`.

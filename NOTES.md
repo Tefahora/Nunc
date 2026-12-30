@@ -48,3 +48,10 @@ A decision that changes is corrected here, in its place. What is left to do is i
   erasing them at each word made them blink.
 - A question takes no key before a pause: what was being typed would answer it.
 - The images of the README are drawn from what the real program writes, with a false provider: no conversation of anybody is in them.
+
+## Installation
+- The C++ library of Microsoft is in the program (`.cargo/config.toml`): without it, `nunc.exe` does not start on a new Windows, which lacks `VCRUNTIME140.dll`.
+- `install.ps1` tries the new program before it replaces the old one, and renames the old one: Windows does not replace a program that runs. It reads the path as it is
+  written: `[Environment]::GetEnvironmentVariable` gives it with its variables replaced, and writing that back would lose them.
+- The sum of the archive comes from the same place as the archive: it finds a damaged download, not a hostile one. Only a signature would.
+- The address of the installer follows the latest version of GitHub, which is never a "pre-release".

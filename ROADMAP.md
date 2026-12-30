@@ -8,7 +8,6 @@ What is done and why is in `NOTES.md`.
 3. An icon and a signature for `nunc.exe`.
 
 ## On the day a program is given to others
-- `LIBRARIES.txt` and `THIRD-PARTY.txt` go with `nunc.exe`: `cargo run --example licenses` writes the first one.
 - On GitHub: private reports of flaws (`SECURITY.md` leads to them), alerts on the libraries, `docs/social.png` as the picture of the page.
 - `tests.yml` starts by itself, on `pull_request` and on a push to `main`: it is free for a public repository.
 
