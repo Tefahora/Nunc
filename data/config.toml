@@ -1,0 +1,60 @@
+# Settings of Nunc. Each line shows its usual value, or an example: remove the # to change it.
+# What is written here counts for the next conversation.
+
+# Model of a new conversation, as provider/model. `nunc models` lists them.
+# model = "zen/glm-5.3-flash"
+
+# What Nunc does without a question. auto: the changes in the project, and the commands that a model
+# finds safe. edits: only the changes. ask: nothing.
+# mode = "auto"
+
+# The model that looks at the commands in the mode auto. Without one, it is the same.
+# auto_model = "zen/deepseek-v4.1-flash"
+
+# Language of the answers, as "français". Without one, it is the language of your messages.
+# language = ""
+
+# When a conversation is summarized: at this part of the context of the model, in percent (10 to 95),
+# or at this number of tokens, if that comes first.
+# compact_at = 70
+# context_limit = 400000
+
+# Helpers that only read and search, and their model. Without one, it is the same.
+# delegate = true
+# delegate_model = "zen/deepseek-v4.1-flash"
+
+# After each work, your next message is guessed and shown in gray, in a client that can. It is one
+# more small request to the same model.
+# suggestions = true
+
+# The program of Git Bash, if it is not where Git installs it.
+# bash = "C:/Program Files/Git/bin/bash.exe"
+
+# The longest time of a check, in seconds.
+# check_seconds = 600
+
+# The blocks below stay after the lines above.
+
+# For a project, the command that must pass before a work is said to be done. It asks nothing.
+# [checks]
+# 'C:\my\project' = "npm test"
+
+# Servers of tools, beside those that Semper gives.
+# [[mcp]]
+# name = "example"
+# command = "npx"
+# args = ["-y", "package"]
+# allow = ["tool_used_without_asking"]
+
+# Another service, as LM Studio on this computer: `nunc login` can write it. It speaks "chat completions", unless its format is
+# "messages" (Anthropic), "responses" (OpenAI) or "gemini" (Google: `chat` ends before /models).
+# [[provider]]
+# id = "local"
+# name = "LM Studio"
+# models = "http://localhost:1234/v1/models"
+# chat = "http://localhost:1234/v1/chat/completions"
+# format = "chat"
+# [[provider.model]]
+# id = "qwen3-vl"
+# context = 64000
+# images = true

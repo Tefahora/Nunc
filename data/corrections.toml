@@ -1,0 +1,54 @@
+# What models.dev does not say. One entry a provider, under its id in models.dev.
+#
+# api: its address, without /chat/completions, /messages, /responses or /models at the end
+# counts_alone: it refuses `stream_options`, and always tells the tokens
+# skip: why it is not offered
+
+[opencode]
+skip = "its own list is read"
+
+[opencode-go]
+skip = "its own list is read"
+
+[github-copilot]
+skip = "wants a sign-in, not a key"
+
+[aihubmix]
+api = "https://aihubmix.com/v1"
+
+[anthropic]
+api = "https://api.anthropic.com/v1"
+
+[cerebras]
+api = "https://api.cerebras.ai/v1"
+
+[cohere]
+api = "https://api.cohere.ai/compatibility/v1"
+
+[deepinfra]
+api = "https://api.deepinfra.com/v1/openai"
+
+[google]
+api = "https://generativelanguage.googleapis.com/v1beta"
+
+[groq]
+api = "https://api.groq.com/openai/v1"
+
+[mistral]
+api = "https://api.mistral.ai/v1"
+counts_alone = true
+
+[openai]
+api = "https://api.openai.com/v1"
+
+[togetherai]
+api = "https://api.together.ai/v1"
+
+[venice]
+api = "https://api.venice.ai/api/v1"
+
+[vercel]
+api = "https://ai-gateway.vercel.sh/v1"
+
+[xai]
+api = "https://api.x.ai/v1"
