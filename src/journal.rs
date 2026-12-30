@@ -12,7 +12,7 @@ use std::{
 use anyhow::{Context, Result, bail};
 use serde_json::{Value, json};
 
-use crate::{context, media};
+use crate::{context, files, media};
 
 const FILE: &str = "journal.jsonl";
 /// The conversation in a form that the model can read again.
@@ -187,11 +187,13 @@ pub fn read(folder: &Path) -> Result<Past> {
                 let from = line["from"].as_u64().unwrap_or(0) as usize;
                 past.messages.drain(..from.min(past.messages.len()));
                 let mut message = line["message"].take();
-                // In a copy of the session, the history is elsewhere.
+                // In a copy of the session, the history is elsewhere. Written as the session at work
+                // does, or the beginning of the conversation would change.
                 if let (Some(old), Some(text)) =
                     (line["history"].as_str(), message["content"].as_str())
                 {
-                    let here = history(folder).display().to_string();
+                    let folder = files::chosen(&folder.to_string_lossy())?;
+                    let here = history(&folder).display().to_string();
                     message["content"] = text.replace(old, &here).into();
                 }
                 past.messages.insert(0, message);
@@ -417,6 +419,27 @@ mod tests {
             assert_eq!(ago(&date(then), then + 3 * 86_400), "3 d ago");
         }
         assert_eq!(ago("yesterday", 5), "");
+    }
+
+    #[test]
+    fn a_summary_is_the_same_when_the_folder_is_reached_by_a_link() {
+        let top = std::env::temp_dir().join(format!("nunc-journal-{}", uuid::Uuid::new_v4()));
+        let (home, link) = (top.join("home"), top.join("link"));
+        std::fs::create_dir_all(&home).unwrap();
+        let made = std::process::Command::new("cmd")
+            .args(["/c", "mklink", "/J"])
+            .args([&link, &home])
+            .output()
+            .unwrap();
+        assert!(made.status.success());
+        let folder = folder(&link, &uuid::Uuid::new_v4().to_string()).unwrap();
+        let mut journal = Journal::open(&folder).unwrap();
+        let told = history(&files::chosen(&folder.to_string_lossy()).unwrap());
+        let summary = context::summary("Blue.", &[], 1000, Some(&told));
+        journal.write("compacted", json!({ "from": 0, "message": summary, "history": told }));
+        assert_eq!(read(&folder).unwrap().messages, [summary]);
+        std::fs::remove_dir(link).unwrap();
+        std::fs::remove_dir_all(top).unwrap();
     }
 
     #[test]
