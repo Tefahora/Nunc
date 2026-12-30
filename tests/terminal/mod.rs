@@ -516,6 +516,9 @@ fn a_service_is_added_in_a_conversation() {
     assert!(!config.contains("my-house") && config.contains("id = 'p'"), "{config}");
     // Its key went with it.
     assert!(!none.does(&["logout", "my-house"], "").0);
+    // The model in use went as well: another one is offered at once.
+    terminal.wait("› Choose a model");
+    terminal.press("\x1b");
     terminal.wait("What do you want to do?");
     terminal.press("/exit");
     terminal.press("\r");
